@@ -1,0 +1,117 @@
+<div class="min-h-screen bg-gray-50">
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">New Campaign</h1>
+          <p class="mt-1 text-sm text-gray-500">Create a campaign and add recipients before dispatch.</p>
+        </div>
+
+        <%= link_to "Back to Campaigns", campaigns_path,
+            class: "text-gray-600 hover:text-gray-900 font-medium" %>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <div class="bg-white shadow overflow-hidden sm:rounded-md">
+      <div class="px-6 py-5 border-b border-gray-200">
+        <h2 class="text-lg font-medium text-gray-900">Campaign Details</h2>
+      </div>
+
+      <div class="px-6 py-6">
+        <%= form_with(model: @campaign, local: true) do |form| %>
+          <% if @campaign.errors.any? %>
+            <div class="mb-6 bg-red-50 border border-red-200 rounded-md p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-red-800">
+                    <%= pluralize(@campaign.errors.count, "error") %> prohibited this campaign from being saved:
+                  </h3>
+                  <div class="mt-2 text-sm text-red-700">
+                    <ul class="list-disc pl-5 space-y-1">
+                      <% @campaign.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="space-y-6">
+            <div>
+              <%= form.label :title, class: "block text-sm font-medium text-gray-700 mb-2" %>
+              <%= form.text_field :title,
+                  placeholder: "e.g. Jan Promo Blast",
+                  class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm px-3 py-2 border" %>
+            </div>
+
+            <div data-controller="nested-form" class="pt-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-lg font-medium text-gray-900">Recipients</h3>
+                  <p class="mt-1 text-sm text-gray-500">Add one or more recipients for this campaign.</p>
+                </div>
+
+                <button type="button"
+                        data-action="nested-form#add"
+                        class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                  Add Recipient
+                </button>
+              </div>
+
+              <div class="mt-4 bg-white">
+                <div class="divide-y divide-gray-200 border border-gray-200 rounded-md overflow-hidden">
+                  <div class="px-4 py-2 bg-gray-50">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      <div class="md:col-span-5">
+                        <p class="text-xs font-medium text-gray-600 uppercase tracking-wide">Name</p>
+                      </div>
+                      <div class="md:col-span-6">
+                        <p class="text-xs font-medium text-gray-600 uppercase tracking-wide">Email</p>
+                      </div>
+                      <div class="md:col-span-1">
+                        <p class="text-xs font-medium text-gray-600 uppercase tracking-wide text-right">Action</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-white" data-nested-form-target="container">
+                    <%= form.fields_for :recipients do |recipient_form| %>
+                      <%= render "recipient_fields", f: recipient_form %>
+                    <% end %>
+                  </div>
+                </div>
+
+                <template data-nested-form-target="template">
+                  <%= form.fields_for :recipients, Recipient.new, child_index: "NEW_RECORD" do |recipient_form| %>
+                    <%= render "recipient_fields", f: recipient_form %>
+                  <% end %>
+                </template>
+
+                <p class="mt-2 text-xs text-gray-500">
+                  Tip: Empty recipient rows will be ignored automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex items-center justify-end space-x-3">
+            <%= link_to "Cancel", campaigns_path,
+                class: "bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-md transition-colors" %>
+
+            <%= form.submit "Create Campaign",
+                class: "bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </main>
+</div>

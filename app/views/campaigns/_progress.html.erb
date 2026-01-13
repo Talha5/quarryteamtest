@@ -1,0 +1,15 @@
+<div class="mt-4 bg-gray-50 rounded-lg p-4">
+  <div class="flex items-center justify-between text-sm">
+    <span class="text-gray-600">Sending Progress</span>
+    <span class="font-medium text-gray-900">
+      <%= campaign.sent_count %> of <%= campaign.total_count %> sent
+    </span>
+  </div>
+  <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+    <div class="bg-blue-600 h-2 rounded-full transition-all duration-500" 
+         style="width: <%= campaign.progress_percentage %>%"></div>
+  </div>
+  <div class="mt-2 text-center text-xs text-gray-500">
+    <%= campaign.progress_percentage %>% complete
+  </div>
+</div>

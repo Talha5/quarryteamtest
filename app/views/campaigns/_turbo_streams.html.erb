@@ -1,0 +1,2 @@
+<%= turbo_stream_from "campaign_#{@campaign.id}" %>
+<%= turbo_stream_from @campaign.recipients.map { |r| "recipient_#{r.id}" } %>
