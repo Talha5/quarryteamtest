@@ -60,6 +60,8 @@ end
 group :development, :test do
   # Use RSpec for testing
   gem "rspec-rails"
+  gem "pry-rails"
+  gem "launchy"
 end
 
 group :test do

@@ -3,7 +3,7 @@ require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
-abort("The Rails environment is running in production mode!") if Rails.env.production?
+abort('The Rails environment is running in production mode!') if Rails.env.production?
 # Uncomment the line below in case you have `--require rails_helper` in the `.rspec` file
 # that will avoid rails generators crashing because migrations haven't been run yet
 # return unless Rails.env.test?
@@ -13,8 +13,8 @@ require 'rspec/rails'
 # Configure FactoryBot
 require 'factory_bot_rails'
 
-  # Configure ActiveJob for testing
-  require 'active_job/test_helper'
+# Configure ActiveJob for testing
+require 'active_job/test_helper'
 
 # Configure shoulda-matchers
 Shoulda::Matchers.configure do |config|
@@ -68,6 +68,11 @@ RSpec.configure do |config|
   # Configure ActiveJob for testing
   config.before(:each) do
     ActiveJob::Base.queue_adapter = :test
+  end
+
+  # Configure Capybara for system tests
+  config.before(:each, type: :system) do
+    driven_by :selenium, using: :headless_chrome, screen_size: [1400, 1400]
   end
 
   # RSpec Rails uses metadata to mix in different behaviours to your tests,

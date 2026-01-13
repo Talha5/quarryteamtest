@@ -83,7 +83,7 @@
                     </div>
                   </div>
 
-                  <div class="bg-white" data-nested-form-target="container">
+                  <div class="bg-white nested-container" data-nested-form-target="container">
                     <%= form.fields_for :recipients do |recipient_form| %>
                       <%= render "recipient_fields", f: recipient_form %>
                     <% end %>

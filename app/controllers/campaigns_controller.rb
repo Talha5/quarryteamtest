@@ -10,7 +10,7 @@ class CampaignsController < ApplicationController
 
   def new
     @campaign = Campaign.new
-    3.times { @campaign.recipients.build }
+    @campaign.recipients.build
   end
 
   def create
